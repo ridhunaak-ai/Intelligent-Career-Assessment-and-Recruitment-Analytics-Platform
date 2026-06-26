@@ -1,0 +1,32 @@
+sequenceDiagram
+  actor Student
+  participant UI as Streamlit UI
+  participant API as FastAPI
+  participant LLM as Gemini
+  participant DB as MySQL
+  participant CV as CV Monitor
+
+  Student->>UI: Register / Login
+  UI->>API: Auth request
+  API->>DB: Verify or create user
+  API-->>UI: JWT + role
+  Student->>UI: Upload resume
+  UI->>API: Resume file and target role
+  API->>LLM: Resume intelligence prompt
+  API->>DB: Store report
+  API-->>UI: Scores, gaps, suggestions
+  Student->>UI: Start interview
+  UI->>API: Role, topic, difficulty
+  API->>LLM: Generate adaptive questions
+  API-->>UI: Question set
+  UI->>UI: pyttsx3 speaks question
+  UI->>CV: Live frame stream
+  CV-->>UI: Monitoring score and violations
+  Student->>UI: Speak answer through microphone
+  UI->>UI: SpeechRecognition converts speech to text
+  Student->>UI: Review or edit transcribed answer
+  Student->>UI: Submit answer
+  UI->>API: Answer evaluation request
+  API->>LLM: Score answer and generate follow-up
+  API->>DB: Save answer and violations
+  API-->>UI: Feedback and next action

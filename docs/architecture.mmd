@@ -1,0 +1,14 @@
+flowchart LR
+  Student["Student / Admin Browser"] --> Streamlit["Streamlit Frontend"]
+  Streamlit --> FastAPI["FastAPI Backend"]
+  Streamlit --> WebRTC["Streamlit-WebRTC Camera"]
+  WebRTC --> CV["OpenCV + MediaPipe + YOLOv8"]
+  FastAPI --> Gemini["Gemini LLM"]
+  FastAPI --> MySQL["MySQL Database"]
+  FastAPI --> Chroma["ChromaDB Vector Store"]
+  FastAPI --> SpeechRecognition["SpeechRecognition STT"]
+  FastAPI --> TTS["pyttsx3 Text-to-Speech"]
+  FastAPI --> OCR["EasyOCR"]
+  Chroma --> RAG["LangChain RAG"]
+  RAG --> Gemini
+  CV --> FastAPI

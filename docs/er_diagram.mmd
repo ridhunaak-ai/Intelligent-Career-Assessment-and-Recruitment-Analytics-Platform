@@ -1,0 +1,64 @@
+erDiagram
+  USERS ||--o{ RESUME_REPORTS : owns
+  USERS ||--o{ INTERVIEW_SESSIONS : starts
+  USERS ||--o{ LEARNING_ROADMAPS : receives
+  INTERVIEW_SESSIONS ||--o{ INTERVIEW_ANSWERS : contains
+  INTERVIEW_SESSIONS ||--o{ VIOLATION_EVENTS : records
+
+  USERS {
+    int id PK
+    varchar full_name
+    varchar email
+    varchar password_hash
+    enum role
+    datetime created_at
+  }
+  RESUME_REPORTS {
+    int id PK
+    int student_id FK
+    varchar file_name
+    varchar target_role
+    float resume_score
+    float ats_score
+    float role_match
+    text summary
+    json skills
+    json gaps
+    json suggestions
+  }
+  INTERVIEW_SESSIONS {
+    int id PK
+    int student_id FK
+    enum mode
+    varchar role
+    varchar topic
+    varchar difficulty
+    varchar status
+    float score
+  }
+  INTERVIEW_ANSWERS {
+    int id PK
+    int session_id FK
+    text question
+    text answer
+    float score
+    json evaluation
+  }
+  VIOLATION_EVENTS {
+    int id PK
+    int session_id FK
+    varchar violation_type
+    enum severity
+    text details
+    int timestamp_ms
+  }
+  LEARNING_ROADMAPS {
+    int id PK
+    int student_id FK
+    varchar target_role
+    json gaps
+    json weekly_plan
+    json projects
+    json certifications
+    float progress_percent
+  }
